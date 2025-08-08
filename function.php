@@ -1,0 +1,30 @@
+<?php
+
+function dd($data)
+{
+    echo '<pre>';
+    var_dump($data);
+    echo '</pre>';
+    die();
+}
+
+function dbConnection()
+{
+    try {
+        return new PDO("mysql:host=localhost;dbname=learn_php", "micro", "password");
+    } catch (PDOException $e) {
+        echo $e->getMessage();
+        exit;
+    }
+}
+
+
+function fetchTasks($pdo)
+{
+    $statement = $pdo->prepare("SELECT * FROM studets");
+   
+    $statement->execute();
+    
+ 
+    return $statement->fetchAll(PDO::FETCH_OBJ);
+}
